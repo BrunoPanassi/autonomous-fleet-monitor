@@ -1,4 +1,4 @@
-import type { Vehicle } from '../vehicle'
+import type { Vehicle } from '../types/vehicle'
 import { VehicleStatusChip } from '../../../components/VehicleStatusChip'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
@@ -25,7 +25,7 @@ function LinearProgressWithLabel({
         variant="determinate"
         value={value}
       />
-      {value}
+      {value.toFixed(0)}
       <span>{variant}</span>
     </div>
   )

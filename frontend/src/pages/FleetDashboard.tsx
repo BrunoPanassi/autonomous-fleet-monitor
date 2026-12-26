@@ -6,16 +6,17 @@ import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
 
-import { mockVehicles } from '../features/fleet/data/mockVehicles';
 import { FleetSummary } from '../features/fleet/components/FleetSummary';
 import { VehicleCard } from '../features/fleet/components/VehicleCard';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import CssBaseline from '@mui/material/CssBaseline';
+import { useFleet } from '../features/fleet/hooks/useFleet';
+import { SimulationControls } from '../features/fleet/components/SimulationControls';
 
 import { useState } from 'react';
 import type {
   VehicleStatus
-} from '../features/fleet/vehicle';
+} from '../features/fleet/types/vehicle';
 
 type StatusFilter = VehicleStatus | 'all';
 
@@ -38,7 +39,13 @@ function VehicleStatusFilter({ value, onChange }: Readonly<VehicleStatusFilterPr
     onChange(event.target.value as StatusFilter);
   }
   return (
-    <FormControl fullWidth size="small">
+    <Box sx={{
+      display: 'flex',
+      justifyContent: 'flex-end',
+      alignItems: 'center',
+      mr: 2,
+    }}>
+      <FormControl size="small" sx={{ minWidth: 200, mt: 3 }}>
       <InputLabel id="vehicle-status-select-label">
         Vehicle Status
       </InputLabel>
@@ -53,18 +60,30 @@ function VehicleStatusFilter({ value, onChange }: Readonly<VehicleStatusFilterPr
         <MenuItem value="all">All</MenuItem>
         <MenuItem value="operational">Operational</MenuItem>
         <MenuItem value="idle">Idle</MenuItem>
-        <MenuItem value="offline">Maintenance</MenuItem>
-        <MenuItem value="maintenance">Critical</MenuItem>
+        <MenuItem value="maintenance">Maintenance</MenuItem>
+        <MenuItem value="critical">Critical</MenuItem>
       </Select>
     </FormControl>
+    </Box>
   )
 }
 
 export function FleetDashboard() {
+  const {
+    vehicles,
+    isSimulationRunning,
+    startSimulation,
+    pauseSimulation,
+    resetSimulation,
+    lastUpdateAt,
+    intervalMs,
+    setIntervalMs
+  } = useFleet();
+
   const [statusFilter, setStatusFilter] =
     useState<StatusFilter>('all');
 
-  const filteredVehicles = mockVehicles.filter(
+  const filteredVehicles = vehicles.filter(
     vehicle =>
       statusFilter === 'all' ||
       vehicle.status === statusFilter
@@ -77,7 +96,16 @@ export function FleetDashboard() {
           Autonomous Fleet Monitor
         </Typography>
 
-        <FleetSummary vehicles={mockVehicles} />
+        <SimulationControls
+          isRunning={isSimulationRunning}
+          onStart={startSimulation}
+          onPause={pauseSimulation}
+          onReset={resetSimulation}
+          updatedAt={lastUpdateAt}
+          telemetryInterval={intervalMs}
+          onTelemetryIntervalChange={setIntervalMs}
+        />
+        <FleetSummary vehicles={vehicles} />
         <VehicleStatusFilter value={statusFilter} onChange={setStatusFilter} />
 
         <Box

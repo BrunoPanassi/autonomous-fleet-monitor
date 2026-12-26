@@ -1,5 +1,5 @@
 import Chip from '@mui/material/Chip';
-import type { VehicleStatus } from '../features/fleet/vehicle.ts';
+import type { VehicleStatus } from '../features/fleet/types/vehicle.ts';
 
 interface VehicleStatusChipProps {
   status: VehicleStatus;
