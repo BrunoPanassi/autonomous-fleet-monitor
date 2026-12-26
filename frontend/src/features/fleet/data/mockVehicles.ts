@@ -1,4 +1,4 @@
-import type { Vehicle } from '../vehicle.ts';
+import type { Vehicle } from '../types/vehicle.ts';
 
 export const mockVehicles: Vehicle[] = [
   {

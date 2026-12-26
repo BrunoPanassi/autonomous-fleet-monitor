@@ -1,5 +1,5 @@
 import Typography from "@mui/material/Typography";
-import type { Vehicle } from "../vehicle";
+import type { Vehicle } from "../types/vehicle";
 import Stack from "@mui/material/Stack";
 
 interface FleetSummaryProps {
@@ -49,6 +49,7 @@ function VehicleStatusRow({
             sx={{
                 justifyContent: 'center',
                 alignItems: 'center',
+                mt: 2,
             }}
         >
             <VehicleStatusCard status="total" value={totalVehicles}/>
