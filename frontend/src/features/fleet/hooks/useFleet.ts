@@ -5,13 +5,6 @@ import { simulateFleetTelemetry } from "../services/telemetrySimulator";
 import type { Vehicle } from "../types/vehicle";
 import type { TelemetryDelta } from "../types/telemetryDelta";
 
-function createInitialFleet(updateAt: string): Vehicle[] {
-  return mockVehicles.map((vehicle) => ({
-    ...vehicle,
-    lastUpdatedAt: updateAt,
-  }));
-}
-
 function randomInt(min: number, max: number) {
   min = Math.ceil(min);
   max = Math.floor(max);
@@ -38,10 +31,14 @@ function generateTelemetryDelta(vehicles: Vehicle[]): TelemetryDelta[] {
   
 }
 
-export function useFleet() {
+export function useFleet(initialVehicles: Vehicle[]) {
   const [lastUpdateAt, setLastUpdateAt] = useState<string>(new Date().toISOString());
 
-  const [vehicles, setVehicles] = useState<Vehicle[]>(createInitialFleet(lastUpdateAt));
+  const [vehicles, setVehicles] = useState<Vehicle[]>(
+    () => initialVehicles.map(vehicle => ({
+      ...vehicle
+    }))
+  );
 
   const [isSimulationRunning, setIsSimulationRunning] = useState(false);
 
@@ -59,7 +56,9 @@ export function useFleet() {
     const updatedAt = new Date().toISOString();
     
     setIsSimulationRunning(false);
-    setVehicles(createInitialFleet(updatedAt));
+    setVehicles(initialVehicles.map(vehicle => ({
+      ...vehicle
+    })));
     setLastUpdateAt(updatedAt);
   }
 

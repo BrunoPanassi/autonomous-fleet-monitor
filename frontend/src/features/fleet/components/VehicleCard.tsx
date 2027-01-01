@@ -4,6 +4,8 @@ import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import Typography from '@mui/material/Typography'
 import LinearProgress from '@mui/material/LinearProgress'
+import { Link } from 'react-router-dom';
+import Button from '@mui/material/Button';
 
 interface VehicleCardProps {
   vehicle: Vehicle;
@@ -39,6 +41,14 @@ function VehicleContent({
       <Typography variant="h6" gutterBottom>
         {vehicle.id}
       </Typography>
+      <Button
+        component={Link}
+        to={`/fleet/${encodeURIComponent(vehicle.id)}`}
+        variant="outlined"
+        size="small"
+      >
+        View Details
+      </Button>
       <Typography variant="subtitle1" gutterBottom>
         <VehicleStatusChip status={vehicle.status} />
       </Typography>
