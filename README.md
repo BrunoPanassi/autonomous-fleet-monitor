@@ -44,6 +44,26 @@ All vehicles and telemetry data are simulated.
 - Critical battery and temperature detection.
 - Custom React Hooks for fleet state management.
 - Automatic telemetry interval cleanup.
+- Client-side routing with React Router.
+- Individual vehicle details pages.
+- Server state management with TanStack Query.
+- HTTP API service layer.
+- Mock API integration with Mock Service Worker.
+- Query caching and request cancellation support.
+- Loading, error, and empty states.
+- Repository-level AI agent instructions.
+
+## API Integration
+
+The frontend currently communicates with a mocked
+HTTP API using Mock Service Worker.
+
+The API service layer is designed to support the
+future FastAPI backend without requiring changes
+to the presentation components.
+
+Local telemetry simulation remains available
+for development and demonstration purposes.
 
 ## Getting Started
 

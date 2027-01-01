@@ -1,10 +1,33 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import { FleetDashboard } from './pages/FleetDashboard.tsx'
+import App from './App.tsx';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <FleetDashboard />
-  </StrictMode>,
-)
+async function enableMocking() {
+  const isMockEnabled =
+    import.meta.env.VITE_ENABLE_MOCK_API === 'true';
+
+  if (!import.meta.env.DEV || !isMockEnabled) {
+    return;
+  }
+
+  const { worker } = await import('./mocks/browser');
+
+  return worker.start({
+    onUnhandledFrame: 'bypass'
+  });
+}
+
+async function bootstrap() {
+  await enableMocking();
+
+  createRoot(
+    document.getElementById('root')!
+  ).render(
+    <StrictMode>
+      <App />
+    </StrictMode>
+  );
+}
+
+void bootstrap();
